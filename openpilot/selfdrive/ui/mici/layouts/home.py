@@ -223,14 +223,11 @@ class MiciHomeLayout(Widget):
 
   def _get_version_text(self) -> tuple[str, str, str, str] | None:
     version = ui_state.params.get("Version")
-    git_branch = ui_state.params.get("GitBranch")
-    git_commit = ui_state.params.get("GitCommit")
-    commit = "https://buymeacoffee.com/mvlboston"
+    branch = ui_state.params.get("GitBranch")
+    commit = ui_state.params.get("GitCommit")
 
-    if not all((version, git_branch, git_commit, commit)):
+    if not all((version, branch, commit)):
       return None
-
-    branch = git_branch + " " + git_commit[:7]
 
     commit_date_raw = ui_state.params.get("GitCommitDate")
     try:
@@ -240,7 +237,7 @@ class MiciHomeLayout(Widget):
     except (ValueError, IndexError, TypeError, AttributeError):
       date_str = ""
 
-    return version, branch, commit, date_str
+    return version, branch, commit[:7], date_str
 
   def _render(self, _):
     # start once home is actually on screen, e.g. after swiping past boot alerts
