@@ -237,7 +237,7 @@ class MiciHomeLayout(Widget):
     except (ValueError, IndexError, TypeError, AttributeError):
       date_str = ""
 
-    return version, branch, commit[:7], date_str
+    return version, commit[:7], branch, date_str
 
   def _render(self, _):
     # start once home is actually on screen, e.g. after swiping past boot alerts
