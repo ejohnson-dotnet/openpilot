@@ -229,6 +229,7 @@ class MiciHomeLayout(Widget):
     if not all((version, branch, commit)):
       return None
 
+    commit = "(" + commit + ")"
     commit_date_raw = ui_state.params.get("GitCommitDate")
     try:
       # GitCommitDate format from get_commit_date(): '%ct %ci' e.g. "'1708012345 2024-02-15 ...'"
